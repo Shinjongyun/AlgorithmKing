@@ -1,37 +1,40 @@
 import java.util.*;
 
 class Solution {
-
-    static int n; 
-    static int answer = Integer.MAX_VALUE;
+    
+    static int n, answer = Integer.MAX_VALUE;
     
     public int solution(int[][] cost, int[][] hint) {
-
-        n = cost.length;
         
-        int mask = 1 << (n - 1);
-        for(int step = 0; step<mask; step++){
+        n = cost.length;
+        int limit = 1 << (n - 1);
+        
+        for(int mask = 0; mask < limit; mask++){
             
-            int totalCost = 0;
-            int[] coupons = new int [n];
+            int total = 0;
+            int[] ticket = new int [n];
             for(int i=0; i<n; i++){
                 
-                // 참고로 0은 첫번째 스테이지 의미
-                // 지금 있는 쿠폰을 사용하기
-                int useCount = Math.min(coupons[i], n - 1);
-                totalCost += cost[i][useCount];      
+                int cur = Math.min(ticket[i], n - 1);
+                total += cost[i][cur];
                 
-                // 지금 사야 된다면
-                if((step & 1 << i) != 0){
-                    totalCost += hint[i][0];
-                    for(int k=1; k<hint[i].length; k++){
-                        coupons[hint[i][k] - 1]++;
+                if(i==n-1) break;
+                
+                if((mask & (1 << i)) != 0){
+                    
+                    total += hint[i][0];
+                    for(int j=1; j<hint[i].length; j++){
+                        
+                        int curHint = hint[i][j] - 1;
+                        
+                        ticket[curHint]++;
                     }
                 }
+                
             }
-            answer = Math.min(answer, totalCost);
-            
+            answer = Math.min(answer, total);
         }
-        return answer; 
+        
+        return answer;
     }
 }
