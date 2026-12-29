@@ -49,10 +49,10 @@ class Main{
             for(int d=0; d<4; d++){
                 int nx = x + dir[d][0];
                 int ny = y + dir[d][1]; 
-                if(nx <0 || ny<0 || nx>= n || ny>=m || grid[nx][ny] != 0) continue; 
-                flag = true; 
+                if(nx <0 || ny<0 || nx>= n || ny>=m) continue; 
+                if(grid[nx][ny] == 0) flag = true; 
             }
-            // 청소된 칸이 있어
+            // 청소 되지 않은 칸이 없다
             if(!flag){
                 int nd = (cd + 2) % 4; 
                 int nx = x + dir[nd][0];
